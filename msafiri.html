@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeDrive Kenya — NTSA-Certified Driving School</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:    #0D4A2A;
+    --green-mid:#1A6B3C;
+    --green-lt: #2E8B57;
+    --amber:    #F5A623;
+    --amber-dk: #D4891A;
+    --cream:    #F8F6F0;
+    --white:    #FFFFFF;
+    --charcoal: #1C1C1E;
+    --gray:     #6B7280;
+    --gray-lt:  #E5E7EB;
+    --red:      #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--green);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 36px; height: 36px;
+    background: var(--amber);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo svg { width: 20px; height: 20px; fill: var(--green); }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-name span { color: var(--amber); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--amber);
+    color: var(--green) !important;
+    font-weight: 600 !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--amber-dk) !important; color: var(--white) !important; }
+
+  /* ── ROAD STRIPE ── */
+  .road-stripe {
+    height: 10px;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+  .road-stripe::before {
+    content: '';
+    position: absolute; top: 50%; left: -100%;
+    transform: translateY(-50%);
+    height: 3px;
+    width: 300%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--amber) 0, var(--amber) 40px,
+      transparent 40px, transparent 80px
+    );
+    animation: dashMove 3s linear infinite;
+  }
+  @keyframes dashMove { to { left: 0%; } }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 60%, #0a3820 100%);
+    display: flex; align-items: center;
+    padding: 100px 2rem 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -60px; bottom: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(245,166,35,0.07);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.3);
+    color: var(--amber);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; background: var(--amber); border-radius: 50%; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--amber);
+    display: block;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--amber-dk); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.07); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--amber);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .road-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 380px;
+    backdrop-filter: blur(8px);
+  }
+  .road-visual {
+    width: 100%; height: 120px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .road-center-line {
+    position: absolute; top: 50%; left: 0; right: 0;
+    transform: translateY(-50%);
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--amber) 0, var(--amber) 30px,
+      transparent 30px, transparent 55px
+    );
+    animation: dashMove 1.8s linear infinite;
+  }
+  .road-car {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+  }
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .check-icon {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(245,166,35,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .check-icon svg { width: 11px; height: 11px; stroke: var(--amber); fill: none; stroke-width: 2.5; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-lt);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--gray);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ── WHY US ── */
+  .why { background: var(--white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .why-card {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 2rem;
+    border: 1px solid var(--gray-lt);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .why-card:hover {
+    box-shadow: 0 8px 32px rgba(13,74,42,0.1);
+    transform: translateY(-3px);
+  }
+  .why-icon {
+    width: 48px; height: 48px;
+    background: var(--green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .why-icon svg { width: 24px; height: 24px; stroke: var(--amber); fill: none; stroke-width: 2; }
+  .why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.6rem;
+  }
+  .why-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── COURSES ── */
+  .courses { background: var(--cream); }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-lt);
+    transition: box-shadow 0.25s;
+  }
+  .course-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .course-header {
+    background: var(--green);
+    padding: 1.75rem 1.75rem 1.25rem;
+    position: relative;
+  }
+  .course-header.amber { background: var(--amber-dk); }
+  .course-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+  .course-badge.pop { background: var(--amber); color: var(--green); }
+  .course-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .course-price {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+  }
+  .course-price strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-right: 4px;
+  }
+  .course-body { padding: 1.75rem; }
+  .course-features { list-style: none; margin-bottom: 1.5rem; }
+  .course-features li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 0.875rem; color: var(--charcoal);
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+  .course-features li::before {
+    content: '';
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0; margin-top: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.5 3.5L13 4.5' stroke='%23F5A623' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: contain;
+  }
+
+  /* ── CURRICULUM ── */
+  .curriculum { background: var(--green); color: var(--white); }
+  .curriculum .section-label { color: var(--amber); }
+  .curriculum .section-title { color: var(--white); }
+  .curriculum .section-sub { color: rgba(255,255,255,0.7); }
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .unit-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: background 0.2s;
+  }
+  .unit-item:hover { background: rgba(255,255,255,0.12); }
+  .unit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--amber);
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .unit-text {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--white); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 40px; left: calc(100% / 8); right: calc(100% / 8);
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg, var(--amber) 0, var(--amber) 20px, transparent 20px, transparent 35px
+    );
+    z-index: 0;
+  }
+  .step {
+    text-align: center;
+    padding: 0 1.25rem 2rem;
+    position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--amber);
+    box-shadow: 0 4px 20px rgba(13,74,42,0.25);
+  }
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .step p { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+
+  /* ── SAFETY HIGHLIGHTS ── */
+  .safety { background: var(--cream); }
+  .safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .safety-list { list-style: none; }
+  .safety-list li {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--gray-lt);
+  }
+  .safety-list li:last-child { border-bottom: none; }
+  .safety-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0; margin-top: 6px;
+  }
+  .safety-list strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--charcoal); }
+  .safety-list span { font-size: 0.85rem; color: var(--gray); }
+
+  .safety-card {
+    background: var(--green);
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    color: var(--white);
+  }
+  .safety-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .safety-card h3 span { color: var(--amber); }
+  .safety-card p { color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.7; margin-bottom: 2rem; }
+  .ntsa-badge {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+  .ntsa-seal {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .ntsa-text strong { display: block; font-size: 0.85rem; color: var(--amber); }
+  .ntsa-text span { font-size: 0.78rem; color: rgba(255,255,255,0.65); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .testimonial-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--gray-lt);
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.6;
+  }
+  .testimonial-text {
+    font-size: 0.9rem; color: var(--charcoal); line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1rem;
+    color: var(--amber);
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 600; font-size: 0.875rem; color: var(--charcoal); }
+  .author-meta { font-size: 0.78rem; color: var(--gray); }
+  .stars { color: var(--amber); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 0.1rem; }
+
+  /* ── CTA BANNER ── */
+  .cta-band {
+    background: var(--charcoal);
+    padding: 64px 2rem;
+  }
+  .cta-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .cta-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .cta-text p { color: rgba(255,255,255,0.6); font-size: 0.95rem; }
+  .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-amber { background: var(--amber); color: var(--green); font-weight: 700; font-size: 1rem; padding: 14px 36px; border-radius: 4px; text-decoration: none; transition: background 0.2s; display: inline-block; }
+  .btn-amber:hover { background: var(--amber-dk); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--charcoal); margin-bottom: 1rem;
+  }
+  .contact-info p { color: var(--gray); font-size: 0.9rem; line-height: 1.7; margin-bottom: 2rem; }
+  .contact-items { list-style: none; }
+  .contact-items li {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 1.25rem;
+  }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 16px; height: 16px; stroke: var(--amber); fill: none; stroke-width: 2; }
+  .contact-items strong { display: block; font-size: 0.8rem; font-weight: 600; color: var(--charcoal); text-transform: uppercase; letter-spacing: 0.05em; }
+  .contact-items span { font-size: 0.875rem; color: var(--gray); }
+
+  /* Contact form */
+  .contact-form {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem;
+    border: 1px solid var(--gray-lt);
+  }
+  .contact-form h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--charcoal); margin-bottom: 1.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block; font-size: 0.8rem; font-weight: 600;
+    color: var(--charcoal); margin-bottom: 0.4rem;
+    letter-spacing: 0.03em;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--gray-lt);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--green);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; padding: 14px;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    border: none; border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .form-submit:hover { background: var(--green-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.7);
+    padding: 56px 2rem 32px;
+  }
+  .footer-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand p { font-size: 0.875rem; line-height: 1.7; margin: 1rem 0; }
+  .footer-col h5 {
+    font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--amber); }
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.8rem;
+  }
+  .ntsa-note { color: var(--amber); font-weight: 600; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .steps { gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 56px 1.25rem; }
+    .cta-inner { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .road-stripe::before, .road-center-line { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="7" cy="18" r="2.5" fill="currentColor"/>
+        <circle cx="17" cy="18" r="2.5" fill="currentColor"/>
+        <path d="M2 18h3M19 18h3M5 18V10l2-4h8l3 4v8" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <path d="M7 10h10" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <span class="nav-name">Safe<span>Drive</span> Kenya</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span></span>NTSA-Certified Driving School · Nairobi</div>
+      <h1>Learn to Drive <em>Safely & Confidently</em></h1>
+      <p class="hero-sub">Professional driver training fully aligned to the Kenya Learner Driver Handbook. Our certified instructors prepare you for both the theory exam and practical road test.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Enroll Today</a>
+        <a href="#courses" class="btn-outline">View Courses</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">2,400+</span>
+          <span class="stat-label">Graduates</span>
+        </div>
+        <div>
+          <span class="stat-num">94%</span>
+          <span class="stat-label">Pass Rate</span>
+        </div>
+        <div>
+          <span class="stat-num">15 yrs</span>
+          <span class="stat-label">Experience</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="road-card">
+        <div class="road-visual">
+          <div class="road-center-line"></div>
+          <div class="road-car">🚗</div>
+        </div>
+        <ul class="checklist">
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            Fully aligned with NTSA Traffic Act &amp; Highway Code
+          </li>
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            21-unit structured curriculum, theory &amp; practical
+          </li>
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            Category B (Light Vehicle) licence preparation
+          </li>
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            Emergency manoeuvres &amp; defensive driving included
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="road-stripe"></div>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-label">Why SafeDrive Kenya</div>
+    <h2 class="section-title">Built Around the Road,<br>Not Just the Test</h2>
+    <p class="section-sub">We teach you to be a genuinely safe driver — not just someone who passes an exam. Every lesson follows the NTSA Kenya Learner Driver Handbook.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>NTSA-Certified Instructors</h3>
+        <p>All our instructors hold valid NTSA certifications and are trained in the current Traffic Act and Highway Code requirements for Kenyan roads.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Complete Theory Coverage</h3>
+        <p>All 21 units of the Kenya Learner Driver Handbook covered — from fundamental driving rules and road signs to hazardous materials and emergency procedures.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        </div>
+        <h3>Flexible Scheduling</h3>
+        <p>Morning, afternoon and weekend slots available. We work around your schedule so you never have to choose between driving lessons and your commitments.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Small Class Sizes</h3>
+        <p>Maximum attention for every learner. Our small groups mean more road time, more personal feedback, and faster progress toward your licence.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+        <h3>Model Town Training</h3>
+        <p>Dedicated model town board practice to master roundabouts, parking zones, one-way roads and all junction types before hitting the actual road.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        </div>
+        <h3>Post-Licence Support</h3>
+        <p>Passed your test? Our refresher and advanced defensive driving courses keep your skills sharp. One-time exam prep sessions also available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="road-stripe"></div>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="container">
+    <div class="section-label">Our Programmes</div>
+    <h2 class="section-title">Choose Your Course</h2>
+    <p class="section-sub">From first-time learners to experienced drivers seeking professional certification. All programmes include theory and practical components.</p>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-header">
+          <div class="course-badge">Category B</div>
+          <h3>Starter Licence</h3>
+          <div class="course-price"><strong>KSh 12,000</strong> full course</div>
+        </div>
+        <div class="course-body">
+          <ul class="course-features">
+            <li>10 theory sessions covering all 21 NTSA units</li>
+            <li>8 practical driving sessions on model town &amp; road</li>
+            <li>Traffic signs &amp; signals study materials included</li>
+            <li>Mock theory exam before NTSA test date</li>
+            <li>Certificate of completion</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Enroll — Starter</a>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-header" style="background: linear-gradient(135deg, #1A6B3C, #0D4A2A);">
+          <div class="course-badge pop">Most Popular</div>
+          <h3>Standard Licence</h3>
+          <div class="course-price"><strong>KSh 18,500</strong> full course</div>
+        </div>
+        <div class="course-body">
+          <ul class="course-features">
+            <li>Everything in Starter, plus:</li>
+            <li>16 practical sessions including night driving</li>
+            <li>Defensive driving &amp; skid control training</li>
+            <li>Adverse conditions: rain, fog, steep hills</li>
+            <li>Emergency manoeuvres — J-turns &amp; U-turns</li>
+            <li>Guaranteed NTSA exam booking assistance</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Enroll — Standard</a>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-header amber">
+          <div class="course-badge">Category B Professional</div>
+          <h3>Professional PSV</h3>
+          <div class="course-price"><strong>KSh 26,000</strong> full course</div>
+        </div>
+        <div class="course-body">
+          <ul class="course-features">
+            <li>Everything in Standard, plus:</li>
+            <li>Conditions of carriage &amp; PSV obligations</li>
+            <li>Customer care &amp; passenger handling training</li>
+            <li>Work planning &amp; legal driving hours (Traffic Act)</li>
+            <li>Hazardous materials endorsement preparation</li>
+            <li>Sexual harassment &amp; discrimination awareness</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="display:block;text-align:center;background:var(--green);">Enroll — Professional</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum" id="curriculum">
+  <div class="container">
+    <div class="section-label">What You'll Learn</div>
+    <h2 class="section-title">All 21 NTSA Units Covered</h2>
+    <p class="section-sub">Our curriculum follows the Kenya Learner Driver Handbook exactly — every unit, every topic, every road sign.</p>
+    <div class="units-grid">
+      <div class="unit-item"><span class="unit-num">01</span><span class="unit-text">Introduction to Driving</span></div>
+      <div class="unit-item"><span class="unit-num">02</span><span class="unit-text">Fundamental Driving Rules</span></div>
+      <div class="unit-item"><span class="unit-num">03</span><span class="unit-text">Model Town</span></div>
+      <div class="unit-item"><span class="unit-num">04</span><span class="unit-text">Human Factors in Traffic</span></div>
+      <div class="unit-item"><span class="unit-num">05</span><span class="unit-text">Vehicle Construction &amp; Controls</span></div>
+      <div class="unit-item"><span class="unit-num">06</span><span class="unit-text">Self-Inspection of Vehicle</span></div>
+      <div class="unit-item"><span class="unit-num">07</span><span class="unit-text">Observation</span></div>
+      <div class="unit-item"><span class="unit-num">08</span><span class="unit-text">Vehicle Control</span></div>
+      <div class="unit-item"><span class="unit-num">09</span><span class="unit-text">Communication on the Road</span></div>
+      <div class="unit-item"><span class="unit-num">10</span><span class="unit-text">Speed Management</span></div>
+      <div class="unit-item"><span class="unit-num">11</span><span class="unit-text">Space Management</span></div>
+      <div class="unit-item"><span class="unit-num">12</span><span class="unit-text">Emergency Manoeuvres</span></div>
+      <div class="unit-item"><span class="unit-num">13</span><span class="unit-text">Skid Control &amp; Recovery</span></div>
+      <div class="unit-item"><span class="unit-num">14</span><span class="unit-text">Adverse Driving Conditions</span></div>
+      <div class="unit-item"><span class="unit-num">15</span><span class="unit-text">Preventive Maintenance</span></div>
+      <div class="unit-item"><span class="unit-num">16</span><span class="unit-text">Conditions of Carriage</span></div>
+      <div class="unit-item"><span class="unit-num">17</span><span class="unit-text">Hazardous Materials</span></div>
+      <div class="unit-item"><span class="unit-num">18</span><span class="unit-text">Emergency Procedures &amp; First Aid</span></div>
+      <div class="unit-item"><span class="unit-num">19</span><span class="unit-text">Work Planning &amp; Trip Management</span></div>
+      <div class="unit-item"><span class="unit-num">20</span><span class="unit-text">Customer Care &amp; Communication</span></div>
+      <div class="unit-item"><span class="unit-num">21</span><span class="unit-text">The NTSA Examination</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="road-stripe"></div>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Your Road to a Licence</h2>
+    <p class="section-sub">A clear, structured path from enrolment to driving freely on Kenyan roads.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <h4>Enrol Online</h4>
+        <p>Fill in the form below. We'll contact you within 24 hours to confirm your slot.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h4>Theory Classes</h4>
+        <p>Cover all 21 NTSA units — rules, signs, human factors and vehicle controls.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h4>Model Town</h4>
+        <p>Practice roundabouts, parking and junctions on our board before the road.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <h4>Road Practice</h4>
+        <p>Supervised driving sessions — Nairobi streets, highways and varied conditions.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">5</div>
+        <h4>Mock Exam</h4>
+        <p>A full simulation of the NTSA theory and practical exam to build confidence.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">6</div>
+        <h4>NTSA Licence</h4>
+        <p>We assist with your exam booking. You drive out with a Category B licence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="safety">
+  <div class="container">
+    <div class="safety-grid">
+      <div>
+        <div class="section-label">Road Safety First</div>
+        <h2 class="section-title">We Don't Just Teach You to Drive</h2>
+        <p class="section-sub">We build the habits that keep you and everyone around you safe — every journey.</p>
+        <ul class="safety-list">
+          <li>
+            <span class="safety-dot"></span>
+            <div>
+              <strong>MSM Technique — Mirror, Signal, Manoeuvre</strong>
+              <span>Drilled into every lesson until it becomes instinct.</span>
+            </div>
+          </li>
+          <li>
+            <span class="safety-dot"></span>
+            <div>
+              <strong>4-Second Following Rule</strong>
+              <span>We teach you to judge real stopping distances at every speed.</span>
+            </div>
+          </li>
+          <li>
+            <span class="safety-dot"></span>
+            <div>
+              <strong>Defensive Driving</strong>
+              <span>Anticipate hazards before they become accidents.</span>
+            </div>
+          </li>
+          <li>
+            <span class="safety-dot"></span>
+            <div>
+              <strong>Alcohol &amp; Distraction Awareness</strong>
+              <span>Practical understanding of how impairment affects all road decisions.</span>
+            </div>
+          </li>
+          <li>
+            <span class="safety-dot"></span>
+            <div>
+              <strong>Emergency First Aid at Scene of Crash</strong>
+              <span>Dr ABC, recovery position and what to do before help arrives.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="safety-card">
+        <h3>Authorised by <span>NTSA</span> · National Transport &amp; Safety Authority</h3>
+        <p>SafeDrive Kenya operates under the full framework of Kenya's Traffic Act and the Highway Code. Our curriculum, instructors and vehicles meet every NTSA requirement for Category B light vehicle driver training.</p>
+        <div class="ntsa-badge">
+          <div class="ntsa-seal">🛡️</div>
+          <div class="ntsa-text">
+            <strong>NTSA Certified Institution</strong>
+            <span>Hill Park Building · Upper Hill, Nairobi · info@ntsa.go.ke</span>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem; padding: 1.25rem; background: rgba(245,166,35,0.1); border-radius: 8px; border: 1px solid rgba(245,166,35,0.2);">
+          <p style="color: rgba(255,255,255,0.9); font-size: 0.875rem; margin:0; line-height: 1.6;">
+            <strong style="color: var(--amber);">Important:</strong> Under the Traffic Act, it is illegal to drive a PSV or commercial vehicle for more than <strong style="color: var(--white);">8 hours in any 24-hour period</strong>. We educate every driver on their legal obligations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label">Student Feedback</div>
+    <h2 class="section-title">What Our Graduates Say</h2>
+    <p class="section-sub" style="margin-bottom:2.5rem;">Over 2,400 Kenyans have earned their licences through SafeDrive Kenya.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">I failed my first test elsewhere. SafeDrive covered the model town in detail — roundabout lanes, parking zones, everything. Passed first time with them.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="author-name">Amina Kariuki</div>
+            <div class="author-meta">Category B · Nairobi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">The PSV Professional course was exactly what I needed for my job. The customer care and conditions of carriage sections were things no other school taught.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JO</div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="author-name">James Otieno</div>
+            <div class="author-meta">Category B Professional · Mombasa Rd</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">The defensive driving and skid control sessions were eye-opening. Things you don't think about until you're in a situation. Now I drive very differently.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">FM</div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="author-name">Faith Muthoni</div>
+            <div class="author-meta">Standard Course · Westlands</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>Ready to Get Your Licence?</h2>
+      <p>Enrol today and start driving safely on Kenyan roads.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-amber">Start Enrolment</a>
+      <a href="tel:+254099320000" class="btn-outline" style="color:rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.25);">Call Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Get in Touch</div>
+        <h3>Enrol or Ask a Question</h3>
+        <p>We're based in Nairobi and welcome learners from all over Kenya. Fill in the form and our team will get back to you within one business day.</p>
+        <ul class="contact-items">
+          <li>
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Location</strong>
+              <span>Upper Hill, Nairobi, Kenya</span>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <strong>Phone</strong>
+              <span>+254 099 320 000</span>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <span>info@safedrivekenya.co.ke</span>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <div>
+              <strong>Hours</strong>
+              <span>Mon–Sat · 7:00 AM – 7:00 PM</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-form">
+        <h4>Enrolment Form</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="e.g. Amina">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="e.g. Kariuki">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+254 7XX XXX XXX">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label for="course">Course Interested In</label>
+          <select id="course">
+            <option value="">Select a course…</option>
+            <option>Starter Licence — KSh 12,000</option>
+            <option>Standard Licence — KSh 18,500</option>
+            <option>Professional PSV — KSh 26,000</option>
+            <option>Refresher / Advanced</option>
+            <option>Theory Exam Prep Only</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Any questions or additional info?</label>
+          <textarea id="message" placeholder="e.g. preferred schedule, prior experience…"></textarea>
+        </div>
+        <button type="button" class="form-submit" style="background-color: #4CAF50; margin-bottom: 10px;" onclick="initiateMpesaPayment()">Pay with M-Pesa</button>
+        <button class="form-submit" onclick="this.textContent='Message Sent ✓'; this.style.background='var(--green-lt)';">Send Enrolment Request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-name" style="font-family:'Playfair Display',serif; font-size:1.3rem; color:#fff;">Safe<span style="color:var(--amber)">Drive</span> Kenya</span>
+      <p>NTSA-certified driver training aligned to the Kenya Learner Driver Handbook. Preparing confident, safe drivers for Kenyan roads since 2009.</p>
+      <p class="ntsa-note">NTSA Registered Institution · Category B Light Vehicle</p>
+    </div>
+    <div class="footer-col">
+      <h5>Courses</h5>
+      <ul>
+        <li><a href="#courses">Starter Licence</a></li>
+        <li><a href="#courses">Standard Licence</a></li>
+        <li><a href="#courses">Professional PSV</a></li>
+        <li><a href="#courses">Refresher Course</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Topics</h5>
+      <ul>
+        <li><a href="#curriculum">Model Town</a></li>
+        <li><a href="#curriculum">Traffic Signs</a></li>
+        <li><a href="#curriculum">Defensive Driving</a></li>
+        <li><a href="#curriculum">Emergency Procedures</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Useful Links</h5>
+      <ul>
+        <li><a href="https://www.ntsa.go.ke" target="_blank">NTSA Kenya</a></li>
+        <li><a href="#contact">Enrol Now</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 SafeDrive Kenya. All rights reserved.</span>
+    <span style="color:rgba(255,255,255,0.4); font-size:0.75rem;">Curriculum aligned to NTSA Kenya Learner Driver Handbook · Light and Professional Light Motor Vehicles</span>
+  </div>
+</footer>
+
+<script>
+  async function initiateMpesaPayment() {
+    const phone = document.getElementById('phone').value;
+    const courseSelect = document.getElementById('course');
+    const courseText = courseSelect.options[courseSelect.selectedIndex].text;
+    
+    // Extract price from course text (e.g. "Starter Licence — KSh 12,000")
+    let amount = 0;
+    if (courseText.includes('12,000')) amount = 12000;
+    else if (courseText.includes('18,500')) amount = 18500;
+    else if (courseText.includes('26,000')) amount = 26000;
+    
+    if (!phone) {
+      alert('Please enter your phone number first.');
+      return;
+    }
+    
+    if (!amount) {
+      alert('Please select a valid course with a price.');
+      return;
+    }
+
+    const btn = document.querySelector('button[onclick="initiateMpesaPayment()"]');
+    const originalText = btn.textContent;
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+
+    try {
+      // In a real app, this would point to your Flask /api/mpesa/pay endpoint
+      const response = await fetch('/api/mpesa/pay', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: phone,
+          amount: amount,
+          description: courseText.split('—')[0].trim()
+        })
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        alert('Please check your phone for the M-Pesa prompt.');
+      } else {
+        alert('Payment initiation failed: ' + (data.error || 'Unknown error'));
+      }
+    } catch (error) {
+      alert('Error connecting to the server. Make sure your Flask backend is running.');
+    } finally {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
